@@ -1,12 +1,5 @@
 This page describes how to install the [edX Full Stack](https://github.com/edx/configuration/wiki/edX-Full-Stack) on a single Ubuntu 12.04 64-bit server from scratch. For other Full Stack installation instructions, see [here](https://github.com/edx/configuration/wiki/edX-Full-Stack).
 
-### ERROR
-An edit is needed now that 
-sudo pip install --upgrade pip
-Actually removes pip and installes pip2 causeing all future pip commands to fail. !!!!!!!!!!!
-
-
-Manual installation also out of date, git clone -b changed and env vars not set. ref [issue 2036](https://github.com/edx/configuration/issues/2036) 
 
 ### Hardware requirements
 
@@ -19,10 +12,6 @@ _Note: This will runs mysql, memcache, mongo, and all of the edX services (lms, 
 * **Minimum 2GB of memory, 4GB recommended for production servers** (with only 2GB some swap space is required, at least during installation)
 * **At least one 2.00GHz CPU or EC2 compute unit**
 * **Minimum 25GB of free disk, 50GB recommended for production servers**
-
-For hosting in Amazon we recommend an m3.medium server, see https://aws.amazon.com/ec2/pricing
-
-Community Ubuntu AMIs have 8GB on the root directory, make sure to expand it before installing.
 
 
 ### Installation instructions
@@ -70,7 +59,6 @@ wget https://raw.githubusercontent.com/edx/configuration/$OPENEDX_RELEASE/util/i
 
     ```
 sudo apt-get install -y build-essential software-properties-common python-software-properties curl git-core libxml2-dev libxslt1-dev libfreetype6-dev python-pip python-apt python-dev
-sudo pip install --upgrade pip
 sudo pip install --upgrade virtualenv
     ```
 
@@ -78,7 +66,9 @@ sudo pip install --upgrade virtualenv
 
       ```
 cd /var/tmp
-git clone -b release https://github.com/edx/configuration
+git clone https://github.com/edx/configuration
+cd /var/tmp/configuration
+git checkout release
       ```
 
       To allow password based SSH authentication, edit the common role inside of ```configuration/playbooks/roles/common/defaults/main.yml``` and set ```COMMON_SSH_PASSWORD_AUTH``` to ```"yes"```
